@@ -1,0 +1,678 @@
+/* ==========================================================================
+   Body Scent — Theme (premium / minimal)
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+Thai:wght@300;400;500;600&family=Noto+Sans+Thai:wght@300;400;500&display=swap");
+
+/* --------------------------------------------------------------------------
+   1. Design tokens
+   -------------------------------------------------------------------------- */
+:root {
+  /* Base palette: white – cream – deep beige */
+  --c-white: #fffdf9;
+  --c-cream: #f6f0e6;
+  --c-sand: #e8dccb;
+  --c-beige-deep: #8a7660;
+  --c-ink: #2d2722;
+  --c-ink-soft: #5e554b;
+
+  /* Accent: soft bronze / gold */
+  --c-accent: #a88455;
+  --c-accent-dark: #86683f;
+  --c-accent-soft: #d9c3a0;
+
+  /* Lines */
+  --c-line: rgba(45, 39, 34, 0.18);
+  --c-line-strong: rgba(45, 39, 34, 0.55);
+
+  /* Mood colors — used only as small touches (dots, underlines, icons) */
+  --mood-fresh: #2f5d4a;
+  --mood-sweet: #7b5a8c;
+  --mood-confident: #3d4a5c;
+  --mood-romance: #b5605e;
+  --mood: var(--c-accent); /* default, overridden by [data-mood] */
+
+  /* Type */
+  --font-display: "Cormorant Garamond", "Noto Serif Thai", Georgia, serif;
+  --font-serif: "Noto Serif Thai", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Noto Sans Thai", "Helvetica Neue", Arial, sans-serif;
+
+  /* Spacing scale (generous) */
+  --sp-1: 0.5rem;
+  --sp-2: 1rem;
+  --sp-3: 1.5rem;
+  --sp-4: 2.5rem;
+  --sp-5: 4rem;
+  --sp-6: 6rem;
+  --sp-7: 9rem;
+
+  --container: 1120px;
+  --radius: 2px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & base
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-white);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s var(--ease);
+}
+
+a:hover {
+  color: var(--c-accent-dark);
+}
+
+:focus-visible {
+  outline: 1px solid var(--c-accent-dark);
+  outline-offset: 4px;
+}
+
+::selection {
+  background: var(--c-accent-soft);
+  color: var(--c-ink);
+}
+
+/* --------------------------------------------------------------------------
+   3. Typography
+   -------------------------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 var(--sp-2);
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--c-ink);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+h3 {
+  font-size: 1.35rem;
+}
+
+p {
+  margin: 0 0 var(--sp-3);
+  max-width: 62ch;
+  color: var(--c-ink-soft);
+}
+
+.lead {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-weight: 300;
+  line-height: 2;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-center p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --------------------------------------------------------------------------
+   4. Layout
+   -------------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--sp-3);
+}
+
+.section {
+  padding: var(--sp-6) 0;
+}
+
+.section--cream {
+  background: var(--c-cream);
+}
+
+.section--sand {
+  background: var(--c-sand);
+}
+
+.section-head {
+  margin-bottom: var(--sp-5);
+}
+
+/* thin bronze rule under section headings */
+.section-head h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 1px;
+  margin-top: var(--sp-3);
+  background: var(--c-accent);
+}
+
+.text-center .section-head h2::after,
+.section-head.text-center h2::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.divider {
+  height: 1px;
+  border: 0;
+  background: var(--c-line);
+  margin: var(--sp-5) 0;
+}
+
+/* --------------------------------------------------------------------------
+   5. Header & navigation
+   -------------------------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--c-line);
+}
+
+.site-header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 76px;
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  color: var(--c-ink);
+}
+
+.nav {
+  display: flex;
+  gap: var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+}
+
+.nav a {
+  position: relative;
+  padding: var(--sp-1) 0;
+}
+
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--c-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+
+.nav a:hover::after,
+.nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* --------------------------------------------------------------------------
+   6. Buttons (thin outline, soft dark)
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  padding: 0.95rem 2.5rem;
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+
+.btn:hover {
+  background: var(--c-ink);
+  border-color: var(--c-ink);
+  color: var(--c-white);
+}
+
+.btn--solid {
+  background: var(--c-ink);
+  border-color: var(--c-ink);
+  color: var(--c-white);
+}
+
+.btn--solid:hover {
+  background: var(--c-accent-dark);
+  border-color: var(--c-accent-dark);
+}
+
+.btn--block {
+  display: block;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   7. Hero
+   -------------------------------------------------------------------------- */
+.hero {
+  padding: var(--sp-7) 0 var(--sp-6);
+  background: linear-gradient(180deg, var(--c-cream) 0%, var(--c-white) 100%);
+}
+
+.hero .container {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: var(--sp-5);
+  align-items: center;
+}
+
+.hero p {
+  margin-bottom: var(--sp-4);
+}
+
+.hero-media img {
+  width: 100%;
+  object-fit: cover;
+  border: 1px solid var(--c-line);
+}
+
+/* --------------------------------------------------------------------------
+   8. Mood accents — small touches only
+   -------------------------------------------------------------------------- */
+[data-mood="fresh"] {
+  --mood: var(--mood-fresh);
+}
+[data-mood="sweet"] {
+  --mood: var(--mood-sweet);
+}
+[data-mood="confident"] {
+  --mood: var(--mood-confident);
+}
+[data-mood="romance"] {
+  --mood: var(--mood-romance);
+}
+
+/* small dot (icon / label marker) */
+.mood-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.6em;
+  border-radius: 50%;
+  background: var(--mood);
+  vertical-align: middle;
+}
+
+/* short underline in mood color, e.g. under a mood heading */
+.mood-line {
+  display: block;
+  width: 32px;
+  height: 2px;
+  margin: var(--sp-2) 0;
+  background: var(--mood);
+}
+
+.text-center .mood-line {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* --------------------------------------------------------------------------
+   9. Mood selector (4 moods)
+   -------------------------------------------------------------------------- */
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-3);
+}
+
+.mood-card {
+  padding: var(--sp-4) var(--sp-3);
+  border: 1px solid var(--c-line);
+  background: var(--c-white);
+  text-align: center;
+  transition: border-color 0.3s var(--ease);
+}
+
+.mood-card:hover {
+  border-color: var(--mood);
+}
+
+.mood-card h3 {
+  margin-bottom: 0;
+}
+
+.mood-card p {
+  margin: 0 auto;
+  font-size: 0.92rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. Filters
+   -------------------------------------------------------------------------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2) var(--sp-3);
+  margin-bottom: var(--sp-5);
+}
+
+.filter-btn {
+  padding: 0.5rem 1.4rem;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--c-ink-soft);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.filter-btn:hover {
+  border-color: var(--c-accent);
+  color: var(--c-ink);
+}
+
+.filter-btn.is-active,
+.filter-btn[aria-pressed="true"] {
+  border-color: var(--c-ink);
+  color: var(--c-ink);
+}
+
+/* --------------------------------------------------------------------------
+   11. Product grid & card
+   -------------------------------------------------------------------------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--sp-5) var(--sp-4);
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+.product-card__media {
+  aspect-ratio: 4 / 5;
+  margin-bottom: var(--sp-3);
+  background: var(--c-cream);
+  border: 1px solid var(--c-line);
+  overflow: hidden;
+}
+
+.product-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-card__mood {
+  margin: 0 0 var(--sp-1);
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  color: var(--c-beige-deep);
+}
+
+.product-card__name {
+  margin-bottom: var(--sp-1);
+  font-size: 1.2rem;
+}
+
+.product-card__meta {
+  margin: 0 0 var(--sp-2);
+  font-size: 0.85rem;
+  color: var(--c-beige-deep);
+}
+
+.product-card__desc {
+  flex: 1;
+  margin-bottom: var(--sp-2);
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+.product-card__price {
+  margin-bottom: var(--sp-3);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--c-accent-dark);
+}
+
+/* --------------------------------------------------------------------------
+   12. Feature list (thin lines, no filled cards)
+   -------------------------------------------------------------------------- */
+.feature-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--sp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-list li {
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--c-line);
+}
+
+.feature-list h3 {
+  font-size: 1.2rem;
+}
+
+.feature-list p {
+  margin: 0;
+  font-size: 0.92rem;
+}
+
+/* --------------------------------------------------------------------------
+   13. Forms
+   -------------------------------------------------------------------------- */
+.field {
+  margin-bottom: var(--sp-3);
+}
+
+.field label {
+  display: block;
+  margin-bottom: var(--sp-1);
+  font-size: 0.88rem;
+  letter-spacing: 0.05em;
+  color: var(--c-ink-soft);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.85rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--c-line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 300;
+  transition: border-color 0.3s var(--ease);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-bottom-color: var(--c-accent);
+}
+
+/* --------------------------------------------------------------------------
+   14. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  padding: var(--sp-5) 0;
+  background: var(--c-cream);
+  border-top: 1px solid var(--c-line);
+  font-size: 0.88rem;
+  color: var(--c-ink-soft);
+}
+
+.site-footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   15. Responsive
+   -------------------------------------------------------------------------- */
+@media (max-width: 960px) {
+  .section {
+    padding: var(--sp-5) 0;
+  }
+
+  .hero {
+    padding: var(--sp-6) 0 var(--sp-5);
+  }
+
+  .mood-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .feature-list {
+    grid-template-columns: 1fr;
+    gap: var(--sp-3);
+  }
+}
+
+@media (max-width: 720px) {
+  .hero .container {
+    grid-template-columns: 1fr;
+    gap: var(--sp-4);
+  }
+
+  .site-header .container {
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--sp-1);
+    padding-top: var(--sp-2);
+    padding-bottom: var(--sp-2);
+  }
+
+  .nav {
+    gap: var(--sp-3);
+    font-size: 0.85rem;
+  }
+
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-4) var(--sp-2);
+  }
+
+  .product-card__desc {
+    display: none;
+  }
+
+  .site-footer .container {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --sp-5: 3rem;
+    --sp-6: 4rem;
+    --sp-7: 5rem;
+  }
+
+  .container {
+    padding: 0 var(--sp-2);
+  }
+
+  .mood-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-card__desc {
+    display: block;
+  }
+
+  .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

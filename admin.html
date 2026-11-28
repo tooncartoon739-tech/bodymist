@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>รายการสั่งซื้อ | Body Scent</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .page-title {
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-top: 1px solid var(--c-line-strong);
+      border-bottom: 1px solid var(--c-line);
+    }
+
+    #ordersTable {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    #ordersTable th,
+    #ordersTable td {
+      padding: var(--sp-2) var(--sp-2);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    #ordersTable thead th {
+      border-bottom: 1px solid var(--c-line-strong);
+      font-family: var(--font-serif);
+      font-weight: 500;
+      color: var(--c-ink);
+      white-space: nowrap;
+    }
+
+    #ordersTable tbody td {
+      border-bottom: 1px solid var(--c-line);
+      color: var(--c-ink-soft);
+    }
+
+    #ordersTable tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    #ordersTable td:nth-child(1),
+    #ordersTable td:nth-child(5) {
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">BODY SCENT</a>
+      <nav aria-label="เมนูหลัก">
+        <ul class="nav">
+          <li><a href="index.html">หน้าแรก</a></li>
+          <li><a href="product.html">สินค้า</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+
+        <div class="section-head">
+          <h1 class="page-title">รายการสั่งซื้อ</h1>
+          <p>ออเดอร์ล่าสุดแสดงก่อน</p>
+        </div>
+
+        <div class="table-wrap">
+          <table id="ordersTable">
+            <thead>
+              <tr>
+                <th scope="col">วันเวลา</th>
+                <th scope="col">ชื่อลูกค้า</th>
+                <th scope="col">เบอร์โทร/Line</th>
+                <th scope="col">รายการสินค้า</th>
+                <th scope="col">จำนวนเงินรวม</th>
+                <th scope="col">หมายเหตุ</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Body Scent</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

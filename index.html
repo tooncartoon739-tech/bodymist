@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Body Scent | น้ำหอมฉีดตัวและโรลออน เลือกกลิ่นตามอารมณ์</title>
+  <meta name="description" content="Body Scent น้ำหอมฉีดตัวและโรลออน เลือกกลิ่นตามอารมณ์ Fresh, Sweet, Confident และ Romance ทุกกลิ่นหอม บอกเล่าความเป็นคุณในทุกวัน">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ปรับเฉพาะหน้าแรก: hero เต็มจอแบบกึ่งกลาง -->
+  <style>
+    .hero--full {
+      display: flex;
+      align-items: center;
+      min-height: calc(100vh - 77px);
+      min-height: calc(100svh - 77px);
+      padding: var(--sp-6) 0;
+    }
+
+    .hero--full .container {
+      display: block;
+    }
+
+    .hero--full h1 {
+      max-width: 14ch;
+      margin: 0 auto var(--sp-3);
+    }
+
+    .hero--full .hero-sub {
+      margin: 0 auto var(--sp-2);
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      line-height: 2;
+    }
+
+    .hero--full .hero-tagline {
+      margin: 0 auto var(--sp-5);
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      color: var(--c-accent-dark);
+    }
+
+    .mood-card {
+      display: block;
+    }
+
+    @media (max-width: 720px) {
+      .hero--full {
+        min-height: calc(100vh - 110px);
+        min-height: calc(100svh - 110px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="index.html" class="logo">BODY SCENT</a>
+      <nav aria-label="เมนูหลัก">
+        <ul class="nav">
+          <li><a href="index.html" aria-current="page">หน้าแรก</a></li>
+          <li><a href="product.html">สินค้า</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero hero--full text-center">
+      <div class="container">
+        <h1>Every Scent Tells Your Story.</h1>
+        <p class="hero-sub">ทุกกลิ่นหอม บอกเล่าความเป็นคุณในทุกวัน</p>
+        <p class="hero-tagline">Your scent, your mood, your moment.</p>
+        <a href="product.html" class="btn">ดูสินค้าทั้งหมด</a>
+      </div>
+    </section>
+
+    <!-- 4 Moods -->
+    <section class="section section--cream" id="moods">
+      <div class="container">
+        <div class="section-head text-center">
+          <h2>เลือกกลิ่นตามอารมณ์ของคุณ</h2>
+          <p class="lead">ไม่ว่าคุณจะรู้สึกแบบไหน ก็มี Body Scent ที่ใช่สำหรับคุณ</p>
+        </div>
+
+        <div class="mood-grid">
+          <a class="mood-card text-center" data-mood="fresh" href="product.html?mood=fresh">
+            <h3>Fresh</h3>
+            <span class="mood-line"></span>
+            <p>กลิ่นหอมโปร่งสะอาด สดชื่น กระปรี้กระเปร่า พร้อมเริ่มต้นวันใหม่อย่างมีพลัง</p>
+          </a>
+
+          <a class="mood-card text-center" data-mood="sweet" href="product.html?mood=sweet">
+            <h3>Sweet</h3>
+            <span class="mood-line"></span>
+            <p>กลิ่นหอมหวานแผ่วเบา อ่อนโยน และอบอุ่นเหมือนรอยยิ้มเล็กๆ</p>
+          </a>
+
+          <a class="mood-card text-center" data-mood="confident" href="product.html?mood=confident">
+            <h3>Confident</h3>
+            <span class="mood-line"></span>
+            <p>กลิ่นหอมสะอาด เรียบหรู เสริมบุคลิกให้ดูดีและน่าเชื่อถือ</p>
+          </a>
+
+          <a class="mood-card text-center" data-mood="romance" href="product.html?mood=romance">
+            <h3>Romance</h3>
+            <span class="mood-line"></span>
+            <p>กลิ่นหอมหวานลึกซึ้ง อบอุ่นและเย้ายวน สร้างความประทับใจที่ยากจะลืม</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Body Scent</p>
+      <p>Every Scent Tells Your Story.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
